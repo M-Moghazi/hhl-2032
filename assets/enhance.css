@@ -1,0 +1,118 @@
+/* Enhancement layer: on-screen controls, deep links, speaker spotlight,
+   step-by-step radar build, stage hand-off card, goal glow, notes pane. */
+
+/* on-screen controls */
+#ctl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px;border-radius:14px;
+ background:color-mix(in srgb,var(--base) 90%,transparent);border:1px solid var(--rule);box-shadow:0 10px 30px #0005;backdrop-filter:blur(8px);
+ font:700 15px "Frutiger LT Arabic 55 Roman",Arial;color:var(--soft);transition:opacity .35s}
+#ctl.idle{opacity:0;pointer-events:none}
+#ctl button{position:static;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 14px;border-radius:10px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:700 15px "Frutiger LT Arabic 55 Roman",Arial;cursor:pointer}
+#ctl button:hover,#ctl button:focus-visible{border-color:var(--sea);color:var(--sea);outline:none}
+#ctl button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#ctl output{min-width:72px;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+#cNext.more{border-color:var(--accent);color:var(--accent);animation:more 1.6s ease-in-out infinite}
+@keyframes more{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}}
+@media(pointer:coarse){#cNotes{display:none!important}}
+
+/* rotate hint on phones held upright */
+#rot{display:none;position:fixed;top:0;left:0;right:0;z-index:60;padding:10px;text-align:center;background:#6cddcd;color:#071725;font:700 15px "Frutiger LT Arabic 55 Roman",Arial}
+@media(orientation:portrait) and (max-width:900px){#rot{display:block}}
+
+/* speaker spotlight */
+footer .wav{display:inline-flex;align-items:center;gap:4px;height:28px;flex:none}
+footer .wav i{display:block;width:5px;height:6px;border-radius:3px;background:var(--sea);animation:wv 1s ease-in-out infinite}
+footer .wav i:nth-child(2){animation-delay:.2s}footer .wav i:nth-child(3){animation-delay:.4s}
+footer .wav i:nth-child(4){animation-delay:.1s}footer .wav i:nth-child(5){animation-delay:.3s}
+@keyframes wv{50%{height:24px}}
+footer span svg{animation:mic 2s ease-out infinite}
+@keyframes mic{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--sea) 55%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+footer>span{transform-origin:right center}
+footer>span.handoff{animation:handoff .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes handoff{from{transform:scale(.75);opacity:0}}
+
+/* radar build (slide 16) */
+.rz .area{fill:currentColor;fill-opacity:.14;stroke:none;transform-box:view-box;transform-origin:425px 300px}
+.rz .trace{filter:drop-shadow(0 0 5px currentColor)}
+.rz circle{transform-box:fill-box;transform-origin:center;cursor:help}
+.rz .ser,.rz .gaps{transition:opacity .45s}
+.rz .off{opacity:0}
+.rz .ser.mute{opacity:.1}
+.rz .gap{stroke-width:12;stroke-linecap:round;opacity:.9}
+.rz .gap.blind{stroke:var(--accent)}
+.rz .gap.rev{stroke:var(--sea)}
+.rz text{transition:fill .4s}
+.rz text.hot{fill:var(--accent)}
+.key b,.key .gapkey{transition:opacity .45s}
+.key .off{opacity:0}
+.key [role=button]{cursor:pointer;padding:2px 16px;border-radius:999px;border:2px solid transparent}
+.key [role=button]:focus-visible{outline:2px solid var(--sea)}
+.key [aria-pressed=true]{border-color:var(--accent)}
+.key .gapkey i{display:inline-block;width:34px;height:9px;border-radius:5px;background:var(--accent);margin-inline-end:10px;vertical-align:middle}
+.key .gapkey i+i{background:var(--sea);margin-inline-start:22px}
+
+/* stage hand-off card: output of step k-1 becomes input of step k */
+#bag{position:absolute;left:960px;top:560px;z-index:30;width:980px;padding:34px 46px;border-radius:26px;text-align:center;opacity:0;pointer-events:none;
+ transform:translate(-50%,-50%);background:var(--base);border:3px solid var(--accent);box-shadow:0 0 0 2000px color-mix(in srgb,var(--bg) 70%,transparent),0 30px 80px #0008}
+#bag small{display:block;color:var(--accent);font-size:28px;font-weight:700}
+#bag b{display:block;color:var(--ink);font-size:46px;line-height:1.35;margin:12px 0 16px}
+#bag span{display:inline-block;color:var(--sea);font-size:27px;font-weight:700;padding:6px 22px;border-radius:999px;background:var(--green)}
+
+/* chosen scenario glow (slide 23) */
+section[data-n="23"] .matrix tr:nth-child(2) td:nth-child(2){position:relative;animation:goal 2.4s ease-in-out infinite}
+section[data-n="23"] .matrix tr:nth-child(2) td:nth-child(2)::after{content:"الهدف المختار";position:absolute;top:12px;left:50%;transform:translateX(-50%);
+ white-space:nowrap;background:#ffd27a;color:#3a2408;font-size:19px;line-height:1.5;padding:2px 16px;border-radius:999px}
+section[data-n="23"] .myth:first-child{animation:goal2 2.4s ease-in-out infinite}
+@keyframes goal{50%{box-shadow:inset 0 0 0 5px #ffd27a,inset 0 0 46px #ffd27a66}}
+@keyframes goal2{50%{box-shadow:0 0 0 3px #ffd27a,0 0 34px #ffd27a77}}
+
+/* speaker notes pane (N) */
+#npane{position:fixed;right:12px;bottom:70px;z-index:55;width:min(440px,calc(100vw - 24px));max-height:55vh;overflow:auto;padding:16px 20px;border-radius:14px;
+ background:var(--base);color:var(--ink);border:1px solid var(--rule);box-shadow:0 14px 40px #0006;font:16px/1.6 "Frutiger LT Arabic 55 Roman",Arial;text-align:right}
+#npane[hidden]{display:none}
+#npane h4{margin:0 0 4px;color:var(--accent);font-size:15px}
+#npane p{margin:0 0 12px}
+#npane .empty{color:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){footer .wav i,footer span svg,#cNext.more,section[data-n="23"] *{animation:none!important}}
+.key b:nth-of-type(2)::first-letter{color:#e9601d}
+
+/* row-by-row reveals (13, 14, 17, 45) */
+table.dataset tr.fr-off,rect.column.fr-off{visibility:hidden}
+table.dataset tr.fr-cur td{background-image:linear-gradient(color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--accent) 18%,transparent))}
+table.dataset tr.fr-cur td:first-child{box-shadow:inset -7px 0 0 var(--accent)}
+
+/* live monitoring sliders (50) */
+.lights .ctlrow{height:96px;background:color-mix(in srgb,var(--sea) 9%,var(--base));border-radius:14px;border:1px dashed color-mix(in srgb,var(--sea) 55%,transparent)}
+.lights .ctlrow label{display:grid;gap:2px;justify-items:center;padding-inline:8px;cursor:pointer}
+.lights .ctlrow output{font-size:30px;font-weight:700;color:var(--sea);line-height:1.1;font-variant-numeric:tabular-nums}
+.lights .ctlrow input{width:100%;height:30px;margin:0;accent-color:var(--sea);cursor:pointer}
+.lights .ctlrow small{font-size:19px;color:var(--soft);font-weight:400;text-align:center!important}
+.lights .ctlrow button{position:static;display:inline-block;font:700 22px "Frutiger LT Arabic 55 Roman",Arial;padding:8px 16px;border-radius:12px;background:var(--base);color:var(--sea);border:1px solid var(--sea);cursor:pointer}
+.lights .ctlrow button:hover{background:var(--sea);color:var(--bg)}
+section[data-n="50"] .lights>.row:not(.ctlrow){height:84px;background:none;transition:background .4s}
+section[data-n="50"] .lights>.row:nth-child(2){height:58px}
+section[data-n="50"] .lights>.row.lead{background:var(--green)}
+section[data-n="50"] .lamp{transition:color .3s}
+section[data-n="50"] .lamp:before{transition:background .35s}
+section.edited :is(.read,aside,.note){opacity:.35;transition:opacity .4s}
+section.edited h1::after{content:"قراءة معدّلة للتجربة";font-size:24px;vertical-align:middle;margin-inline-start:18px;padding:3px 16px;border-radius:999px;background:var(--sel);color:var(--accent)}
+section[data-n="50"] .lights>.row:not(.ctlrow){height:76px}
+section[data-n="50"] .lights>.row:nth-child(2){height:52px}
+section[data-n="50"] .lights .ctlrow{height:88px}
+section[data-n="50"] .read{margin-top:14px}
+
+/* closing thank-you slide (57) */
+.thanks article strong{color:var(--accent);font-size:36px}
+.thanks h1{font-size:150px!important;line-height:1.2;margin:30px 0 0!important}
+.thanks h2{font-size:84px!important;line-height:1.3;margin:10px 0 34px!important}
+.thanks p{font-size:42px!important;line-height:1.6;margin:0 0 10px}
+.thanks p em{font-style:normal;font-weight:700;color:var(--sea)}
+
+/* clickable step bar */
+.journey span[role=button]{pointer-events:auto;cursor:pointer}
+.journey span[role=button]:hover{color:var(--sea)}
+.journey span[role=button]:hover i{border-color:var(--sea);transform:scale(1.12)}
+.journey i{transition:background .32s,color .32s,border-color .32s,transform .25s}
+.journey span[role=button]:focus-visible{outline:3px solid var(--sea);outline-offset:4px;border-radius:12px}
+#bag em{display:block;margin-top:22px;font-style:normal;font-size:22px;color:var(--soft)}
