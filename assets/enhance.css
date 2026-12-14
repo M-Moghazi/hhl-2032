@@ -116,3 +116,7 @@ section[data-n="50"] .read{margin-top:14px}
 .journey i{transition:background .32s,color .32s,border-color .32s,transform .25s}
 .journey span[role=button]:focus-visible{outline:3px solid var(--sea);outline-offset:4px;border-radius:12px}
 #bag em{display:block;margin-top:22px;font-style:normal;font-size:22px;color:var(--soft)}
+/* slide 12: gold rows for the two factors only three participants mentioned (S3, T5) */
+section[data-n="12"] table.dataset tr:nth-last-child(-n+2) td{background:color-mix(in srgb,#e0a526 30%,var(--base))!important}
+section[data-n="12"] table.dataset tr:nth-last-child(-n+2) td:nth-child(5){color:var(--accent);font-size:1.15em;font-weight:bold}
+section[data-n="12"] table.dataset tr:nth-last-child(2) td{border-top:3px solid #e0a526}
