@@ -317,11 +317,10 @@ function reveal(s,dir){
 const dy=(a.getBoundingClientRect().top-b.getBoundingClientRect().top)*1920/stage.getBoundingClientRect().width;
 if(Math.abs(dy)>60)return dy;
 return b.getBoundingClientRect().right-a.getBoundingClientRect().right});
-let delay=100;
+const delay=100;
 for(const t of tables){
  const rows=[...t.rows], gap=Math.min(46,340/rows.length);
  rows.forEach((el,i)=>move(el,{transform:'translateY(14px)',opacity:0},335,delay+i*gap));
- delay+=gap*(rows.length-1)+360;
 }
 stagger('.step',90,120,30);stagger('.pair,.mini,.board>.panel.prism',120,100,16);stagger('.tile:not(.step),.scope',85,95,20);stagger('.person,.desc,.node,.plot.ellipse',75,38,10);stagger('.note',s.dataset.n==='3'?860:490);if(s.dataset.n==='22')stagger('.barval',635,36,4);s.querySelectorAll('.column').forEach((el,i)=>move(el,{transform:'scaleY(0)'},620,100+i*37));stagger('.arrows line',160,33,0);stagger('.myth',155,95);stagger('.flow>div:first-child>*',100,80);
  stagger('.ra>div>*',85,62);stagger('.row',75,75);stagger('.read>div',440,60);

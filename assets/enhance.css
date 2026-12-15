@@ -38,7 +38,7 @@ footer>span.handoff{animation:handoff .7s cubic-bezier(.3,1.5,.5,1)}
 .rz .ser,.rz .gaps{transition:opacity .45s}
 .rz .off{opacity:0}
 .rz .ser.mute{opacity:.1}
-.rz .gap{stroke-width:12;stroke-linecap:round;opacity:.9}
+.rz .gap{stroke-width:6;stroke-dasharray:0 11;transform-box:view-box;stroke-linecap:round;opacity:.9}
 .rz .gap.blind{stroke:var(--accent)}
 .rz .gap.rev{stroke:var(--sea)}
 .rz text{transition:fill .4s}
@@ -48,8 +48,8 @@ footer>span.handoff{animation:handoff .7s cubic-bezier(.3,1.5,.5,1)}
 .key [role=button]{cursor:pointer;padding:2px 16px;border-radius:999px;border:2px solid transparent}
 .key [role=button]:focus-visible{outline:2px solid var(--sea)}
 .key [aria-pressed=true]{border-color:var(--accent)}
-.key .gapkey i{display:inline-block;width:34px;height:9px;border-radius:5px;background:var(--accent);margin-inline-end:10px;vertical-align:middle}
-.key .gapkey i+i{background:var(--sea);margin-inline-start:22px}
+.key .gapkey i{display:inline-block;width:40px;height:6px;background:radial-gradient(circle,var(--accent) 2.6px,transparent 3.1px) 0 0/10px 6px;margin-inline-end:10px;vertical-align:middle}
+.key .gapkey i+i{background-image:radial-gradient(circle,var(--sea) 2.6px,transparent 3.1px);margin-inline-start:22px}
 
 /* stage hand-off card: output of step k-1 becomes input of step k */
 #bag{position:absolute;left:960px;top:560px;z-index:30;width:980px;padding:34px 46px;border-radius:26px;text-align:center;opacity:0;pointer-events:none;
@@ -76,11 +76,6 @@ section[data-n="23"] .myth:first-child{animation:goal2 2.4s ease-in-out infinite
 
 @media(prefers-reduced-motion:reduce){footer .wav i,footer span svg,#cNext.more,section[data-n="23"] *{animation:none!important}}
 .key b:nth-of-type(2)::first-letter{color:#e9601d}
-
-/* row-by-row reveals (13, 14, 17, 45) */
-table.dataset tr.fr-off,rect.column.fr-off{visibility:hidden}
-table.dataset tr.fr-cur td{background-image:linear-gradient(color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--accent) 18%,transparent))}
-table.dataset tr.fr-cur td:first-child{box-shadow:inset -7px 0 0 var(--accent)}
 
 /* live monitoring sliders (50) */
 .lights .ctlrow{height:96px;background:color-mix(in srgb,var(--sea) 9%,var(--base));border-radius:14px;border:1px dashed color-mix(in srgb,var(--sea) 55%,transparent)}

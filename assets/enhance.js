@@ -42,7 +42,7 @@ if(s16){
    const l=document.createElementNS(NS,'line');
    ['x1','y1'].forEach((k,m)=>l.setAttribute(k,a.getAttribute(m?'cy':'cx')));
    ['x2','y2'].forEach((k,m)=>l.setAttribute(k,b.getAttribute(m?'cy':'cx')));
-   l.setAttribute('class','gap '+(vb>va?'blind':'rev'));l.setAttribute('pathLength','1');gg.append(l);
+   l.setAttribute('class','gap '+(vb>va?'blind':'rev'));l.style.transformOrigin=a.getAttribute('cx')+'px '+a.getAttribute('cy')+'px';gg.append(l);
    if(labels[i])hot.push(labels[i]);
   });
   svg.append(gg);
@@ -53,7 +53,7 @@ if(s16){
   g.querySelector('.area').animate([{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:1100,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
   g.querySelectorAll('circle').forEach((c,i)=>c.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,delay:200+i*55,easing:'cubic-bezier(.3,1.6,.5,1)',fill:'backwards'}));
  };
- const pop=gg=>gg.querySelectorAll('line').forEach((l,i)=>l.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:500,delay:i*140,easing:'ease-out',fill:'backwards'}));
+ const pop=gg=>gg.querySelectorAll('line').forEach((l,i)=>l.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:500,delay:i*140,easing:'ease-out',fill:'backwards'}));
  let solo='';
  const applySolo=()=>{parts.forEach(p=>{p.gi.classList.toggle('mute',solo==='ex');p.ge.classList.toggle('mute',solo==='in')});
   kb[0].setAttribute('aria-pressed',solo==='in');kb[1].setAttribute('aria-pressed',solo==='ex')};
@@ -68,22 +68,6 @@ if(s16){
   if(k<2&&solo){solo='';applySolo()}
  }};
 }
-
-/* row-by-row reveals: slides 13, 14, 45 (tables) and 17 (table + paired bars) */
-const rowBuild=(dn,bars)=>{
- const s=pages.find(x=>x.dataset.n===dn);if(!s)return;
- const rows=[...s.querySelector('table.dataset').rows].slice(1);
- const cols=bars?[...s.querySelectorAll('rect.column')]:[];
- builds[pages.indexOf(s)]={count:rows.length,first:450,gap:bars?520:340,set(k,anim){
-  rows.forEach((r,i)=>{r.classList.toggle('fr-off',i>=k);r.classList.toggle('fr-cur',!!anim&&i===k-1)});
-  cols.forEach((c,i)=>c.classList.toggle('fr-off',(i>>1)>=k));
-  if(anim&&k>0&&!R()){
-   rows[k-1].animate([{opacity:0,transform:'translateX(-36px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
-   cols.slice(2*k-2,2*k).forEach((c,j)=>c.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:560,delay:j*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
-  }
- }};
-};
-['13','14','45'].forEach(d=>rowBuild(d));rowBuild('17',true);
 
 /* live monitoring: sliders on slide 50 drive the lights there and the readings on slides 48, 49, 51 */
 const IND=[
