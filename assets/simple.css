@@ -119,3 +119,12 @@ section[data-n] .z table.calm tr:not(:first-child) td:first-child{font-weight:70
 
 /* round 5 */
 .dv{grid-template-columns:380px 1fr 220px 430px}.dv q{quotes:none;text-align:center;font-size:33px}.dv.hd q{font-size:28px}.dv em{font-size:30px}
+
+/* slide 37: the deck's own cards, arranged two by two */
+[data-n="37"] .z{bottom:112px}
+.u4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:26px;height:100%}
+.u{position:relative;padding:24px 34px;display:flex;flex-direction:column;gap:20px}
+.uh{display:flex;align-items:center;gap:18px;white-space:nowrap;padding-bottom:10px;border-bottom:2px solid #ffffff45}
+.uh i{flex:none;font:700 54px/1.1 "Frutiger LT Arabic 55 Roman",Arial}
+.uh b{font-size:36px}.uh bdi{font-size:23px;opacity:.85}
+.u p{margin:0;font-size:30px;line-height:1.48}
