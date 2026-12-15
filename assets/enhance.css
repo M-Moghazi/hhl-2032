@@ -15,9 +15,6 @@
 @keyframes more{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}}
 @media(pointer:coarse){#cNotes{display:none!important}}
 
-/* rotate hint on phones held upright */
-#rot{display:none;position:fixed;top:0;left:0;right:0;z-index:60;padding:10px;text-align:center;background:#6cddcd;color:#071725;font:700 15px "Frutiger LT Arabic 55 Roman",Arial}
-@media(orientation:portrait) and (max-width:900px){#rot{display:block}}
 
 /* speaker spotlight */
 footer .wav{display:inline-flex;align-items:center;gap:4px;height:28px;flex:none}

@@ -143,7 +143,7 @@ function dismissBag(){
 }
 
 /* controls, rotate hint, notes pane */
-document.body.insertAdjacentHTML('beforeend','<div id="ctl" dir="rtl"><button id="cPrev" aria-label="الشريحة السابقة">السابق</button><output id="cNum"></output><button id="cNext" aria-label="الشريحة التالية">التالي</button><button id="cNotes" aria-label="ملاحظات المتحدث" aria-pressed="false" title="N">ملاحظات</button><button id="cFs" aria-label="ملء الشاشة" title="F">⛶</button></div><div id="rot">لأفضل عرض على الجوال: أدِر الجوال بالعرض</div><div id="npane" hidden></div>');
+document.body.insertAdjacentHTML('beforeend','<div id="ctl" dir="rtl"><button id="cPrev" aria-label="الشريحة السابقة">السابق</button><output id="cNum"></output><button id="cNext" aria-label="الشريحة التالية">التالي</button><button id="cNotes" aria-label="ملاحظات المتحدث" aria-pressed="false" title="N">ملاحظات</button><button id="cFs" aria-label="ملء الشاشة" title="F">⛶</button></div><div id="npane" hidden></div>');
 const ctl=document.getElementById('ctl'),cNum=document.getElementById('cNum'),cNext=document.getElementById('cNext'),cNotes=document.getElementById('cNotes'),pane=document.getElementById('npane');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function renderNotes(){
