@@ -148,8 +148,8 @@ const ctl=document.getElementById('ctl'),cNum=document.getElementById('cNum'),cN
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function renderNotes(){
  if(pane.hidden)return;
- const a=notes[pages[n].dataset.n]||[];let h='',head='';
- a.forEach(t=>{if(t==='Notes'||t==='Sources'){head=t==='Notes'?'ملاحظات المتحدث':'المصدر';return}if(t)h+='<h4>'+head+'</h4><p>'+esc(t)+'</p>'});
+ const a=notes[pages[n].dataset.n]||[];let h='',head='',shown='';
+ a.forEach(t=>{if(t==='Notes'||t==='Sources'){head=t==='Notes'?'ملاحظات المتحدث':'المصدر';return}if(t){h+=(head!==shown?'<h4>'+head+'</h4>':'')+'<p>'+esc(t)+'</p>';shown=head}});
  pane.innerHTML=h||'<p class="empty">لا توجد ملاحظات لهذه الشريحة.</p>';
 }
 const toggleNotes=()=>{pane.hidden=!pane.hidden;cNotes.setAttribute('aria-pressed',!pane.hidden);renderNotes()};
