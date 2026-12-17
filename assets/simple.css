@@ -137,3 +137,8 @@ section[data-n="20"] .sc .zd{font-size:21px}
 .hz .rv:is(.cap,.gov) :is(.dot,text){fill:var(--ink)}.hz .rv.tr .dot{fill:color-mix(in srgb,#1f6299 72%,var(--ink))}.hz .rv.se .dot{fill:color-mix(in srgb,#2f7040 72%,var(--ink))}
 .hz .lg text{font-size:26px}.hz .lg .dot{fill:var(--ink)}
 /* end slide 20 */
+
+/* slides 27, 45: scenario names under the letters */
+[data-n="45"] .sn{display:block;font-size:29px;line-height:1.35;white-space:nowrap}
+[data-n="27"] .sn{display:block;font-size:18px;line-height:1.2;white-space:nowrap;margin-top:-3px}
+[data-n="27"] .dataset tr:first-child td{line-height:1.1;padding-inline:5px}
