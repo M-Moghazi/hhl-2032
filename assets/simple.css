@@ -142,3 +142,26 @@ section[data-n="20"] .sc .zd{font-size:21px}
 [data-n="45"] .sn{display:block;font-size:29px;line-height:1.35;white-space:nowrap}
 [data-n="27"] .sn{display:block;font-size:18px;line-height:1.2;white-space:nowrap;margin-top:-3px}
 [data-n="27"] .dataset tr:first-child td{line-height:1.1;padding-inline:5px}
+
+/* slides 24, 25, 40: HHL influence diagram and strategy corridor, in the deck's own card style */
+.infl{position:absolute;left:0;top:0;border-radius:23px;background:var(--base);border:1px solid var(--rule);box-shadow:0 8px 20px -12px #06152455}
+.infl .ed,.infl .ax{fill:none;stroke:var(--soft);stroke-width:3}.gr.infl marker path{fill:var(--soft)}
+.infl text{font-size:23px;fill:var(--soft);direction:rtl}.infl text.l{text-anchor:end;font-size:20px;font-weight:400}.infl text.r{text-anchor:start;font-size:20px;font-weight:400}
+.infl text.cor{font-size:28px;fill:var(--accent)}.infl text.cor.sm{font-size:20px;font-weight:400;fill:var(--soft)}
+.infl .dash{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round;opacity:.75}
+.inf{position:absolute;display:grid;place-items:center;text-align:center;font-size:25px;line-height:1.22;font-weight:700;padding:2px 8px;border-radius:15px;color:var(--ink);--k:#6c4870;background:color-mix(in srgb,var(--k) 13%,var(--base));border:1.5px solid color-mix(in srgb,var(--k) 38%,var(--base))}
+.inf small{display:block;font-size:19px;font-weight:400;line-height:1.3;color:color-mix(in srgb,var(--k) 72%,var(--ink))}
+.inf.k-t{--k:#12826d;background:color-mix(in srgb,var(--k) 22%,var(--base));border-color:color-mix(in srgb,var(--k) 55%,var(--base))}
+.inf.k-b{--k:#c98a12;background:var(--sel);border-color:color-mix(in srgb,var(--k) 60%,var(--base))}.inf.k-b small{color:var(--accent)}
+.inf.k-m{--k:#385c70;background:color-mix(in srgb,var(--k) 16%,var(--base))}
+.inf.k-d{border-radius:22px;border-color:#ffffff29;font-size:27px}.inf.k-d small{color:#ffffffd9}
+.inf.sm{white-space:nowrap;font-size:20px;line-height:1.2;border-radius:12px;padding:0 4px}.inf.sm small{font-size:16.5px;line-height:1.2}
+:root:not(.light) .inf small{color:var(--soft)}:root:not(.light) .inf.k-d small{color:#ffffffd9}:root:not(.light) .inf:not(.k-d,.k-b){background:color-mix(in srgb,var(--k) 42%,var(--base));border-color:color-mix(in srgb,var(--k) 85%,#fff)}
+.infkey{position:absolute;display:flex;gap:8px 20px;flex-wrap:wrap;width:300px;font-size:21px;color:var(--soft)}.infkey b{display:flex;align-items:center;gap:8px;font-weight:400}
+.infkey i{width:24px;height:20px;border-radius:6px;background:color-mix(in srgb,#6c4870 30%,var(--base));border:1.5px solid #6c4870}.infkey i.k-t{background:color-mix(in srgb,#12826d 40%,var(--base));border-color:#12826d}.infkey i.k-d{background:#24508a;border-color:#24508a}.infkey i.k-b{background:var(--sel);border-color:#c98a12}
+[data-n="40"] .infkey{width:385px;flex-wrap:nowrap;justify-content:center;white-space:nowrap}
+.axcap{position:absolute;font-size:21px;font-weight:700;color:var(--accent)}
+/* slide 26: same card family */
+section[data-n="26"] .board .node.panel:not(.prism){border-radius:15px;font-weight:700;font-size:30px!important;color:var(--ink)!important;background:var(--base)!important;border:1.5px solid var(--rule);box-shadow:0 8px 20px -14px #06152466}
+section[data-n="26"] .node.prism b{display:block;font-size:40px;margin-bottom:8px}section[data-n="26"] .panel.warn{border-radius:16px;font-weight:700}
+/* end influence */
